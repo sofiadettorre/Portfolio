@@ -98,7 +98,6 @@ function cardHtml(p, i) {
     <a class="card" href="#${p.slug}">
       <div class="card__frame" style="aspect-ratio:${p.cover || "4 / 3"}">
         ${media(p.images[0], `class="card__thumb" loading="lazy" poster="${poster}"`)}
-        <span class="card__num">(${pad(i)})</span>
       </div>
       <div class="card__body">
         <header class="card__heading">
@@ -107,7 +106,7 @@ function cardHtml(p, i) {
         </header>
         <p class="card__description">${t(p.oneliner)}</p>
         <div class="card__meta"><div class="card__meta-inner">
-          ${p.tags.map(tag => `<span>${tag}</span>`).join("")}<span>${p.year}</span>
+          ${p.tags.map(tag => `<span>${tag}</span>`).join("")}${p.year ? `<span>${p.year}</span>` : ""}
         </div></div>
       </div>
     </a>`;
@@ -155,7 +154,6 @@ function render() {
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(UI[el.dataset.i18nAria])); });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
 
-  $("status").textContent = t(SITE.status);
   $("hero-greet").textContent = t(SITE.hero.greet);
   $("hero-text").textContent = t(SITE.hero.text);
   $("hero-cta").textContent = t(SITE.hero.cta);
@@ -194,13 +192,58 @@ function fillCase(i) {
   const p = PROJECTS[i];
   $("cs-title").textContent = p.title;
   $("cs-oneliner").textContent = t(p.oneliner);
-  const facts = [[UI.year, p.year], [UI.field, p.tags.join(" · ")]];
-  if (p.course) facts.push([UI.course, t(p.course)]);
+  const facts = [[UI.year, p.year], [UI.field, p.tags.join(" · ")], [UI.course, t(p.course)]].filter(([, v]) => v);
   $("cs-facts").innerHTML = facts.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join("");
-  $("cs-overview").textContent = t(p.info);
-  $("cs-contrib").innerHTML = t(p.contributions).map(c => `<li>${c}</li>`).join("");
+  // la descrizione può avere più paragrafi, separati da una riga vuota
+  const info = document.createElement("div");
+  info.innerHTML = t(p.info).split(/\n\s*\n/).map(() => "<p></p>").join("");
+  t(p.info).split(/\n\s*\n/).forEach((txt, k) => { info.children[k].textContent = txt.trim(); });
+  $("cs-overview").replaceChildren(...info.children);
+  // i contributi sono facoltativi: se mancano, la sezione non compare
+  const contrib = t(p.contributions) || [];
+  $("cs-contrib").innerHTML = contrib.map(c => `<li>${c}</li>`).join("");
+  $("cs-contrib-section").hidden = !contrib.length;
   document.title = `${p.title} — ${SITE.name}`;
 }
+
+// ---------- Barra di scorrimento del pannello: linea sottile + quadratino blu ----------
+const scrollTrack = $("cs-scroll");
+const scrollThumb = $("cs-scroll-thumb");
+function updateScrollbar() {
+  const max = content.scrollHeight - content.clientHeight;
+  scrollTrack.hidden = max <= 1;
+  if (max <= 1) return;
+  const room = scrollTrack.clientHeight - scrollThumb.offsetHeight;
+  scrollThumb.style.transform = `translateY(${(content.scrollTop / max) * room}px)`;
+}
+content.addEventListener("scroll", updateScrollbar, { passive: true });
+window.addEventListener("resize", updateScrollbar);
+// le immagini caricate allungano il contenuto: ricalcola
+content.addEventListener("load", updateScrollbar, true);
+
+// Trascinare il quadratino o cliccare sulla linea fa scorrere il contenuto
+function scrollToPointer(e) {
+  const r = scrollTrack.getBoundingClientRect();
+  const half = scrollThumb.offsetHeight / 2;
+  const ratio = Math.min(1, Math.max(0, (e.clientY - r.top - half) / (r.height - 2 * half)));
+  content.scrollTop = ratio * (content.scrollHeight - content.clientHeight);
+}
+scrollTrack.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  scrollTrack.setPointerCapture(e.pointerId);
+  scrollTrack.classList.add("is-dragging");
+  scrollToPointer(e);
+  const move = (ev) => scrollToPointer(ev);
+  const up = () => {
+    scrollTrack.classList.remove("is-dragging");
+    scrollTrack.removeEventListener("pointermove", move);
+    scrollTrack.removeEventListener("pointerup", up);
+    scrollTrack.removeEventListener("pointercancel", up);
+  };
+  scrollTrack.addEventListener("pointermove", move);
+  scrollTrack.addEventListener("pointerup", up);
+  scrollTrack.addEventListener("pointercancel", up);
+});
 
 function openCase(i) {
   const p = PROJECTS[i];
@@ -218,6 +261,7 @@ function openCase(i) {
     document.body.classList.add("is-locked");
     $("cs-close").focus();
   }
+  requestAnimationFrame(updateScrollbar);
 }
 
 function closeCase() {

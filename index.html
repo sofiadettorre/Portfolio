@@ -16,16 +16,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="immagini-web/favicon.svg">
   <link rel="icon" type="image/png" href="immagini-web/favicon.png">
   <link rel="apple-touch-icon" href="immagini-web/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=20261117e">
+  <link rel="stylesheet" href="style.css?v=20261130a">
 </head>
 <body>
   <header class="topbar" id="top">
     <a class="topbar__name" href="#top">Sofia d’Ettorre</a>
-    <span class="topbar__place" id="status"></span>
     <div class="lang" role="group" id="lang" data-i18n-aria="langSwitch">
       <button type="button" data-lang="it" lang="it">IT</button>
       <span class="lang__sep" aria-hidden="true">|</span>
@@ -115,24 +114,28 @@
           <button type="button" id="cs-next" data-i18n="next" data-i18n-aria="nextAria"></button>
         </div>
       </aside>
-      <div class="cs-content" id="cs-content">
-        <div class="cs-hero" id="cs-hero"></div>
-        <div class="cs-text">
-          <div class="cs-section">
-            <p class="eyebrow" data-i18n="overview"></p>
-            <p id="cs-overview"></p>
+      <div class="cs-main">
+        <div class="cs-content" id="cs-content">
+          <div class="cs-hero" id="cs-hero"></div>
+          <div class="cs-text">
+            <div class="cs-section">
+              <p class="eyebrow" data-i18n="overview"></p>
+              <div class="cs-overview" id="cs-overview"></div>
+            </div>
+            <div class="cs-section" id="cs-contrib-section">
+              <p class="eyebrow" data-i18n="contributions"></p>
+              <ol class="cs-list" id="cs-contrib"></ol>
+            </div>
           </div>
-          <div class="cs-section">
-            <p class="eyebrow" data-i18n="contributions"></p>
-            <ol class="cs-list" id="cs-contrib"></ol>
-          </div>
+          <div class="cs-gallery" id="cs-gallery"></div>
         </div>
-        <div class="cs-gallery" id="cs-gallery"></div>
+        <!-- Barra di scorrimento: una linea sottile con un quadratino blu -->
+        <div class="cs-scroll" id="cs-scroll" aria-hidden="true"><span class="cs-scroll__thumb" id="cs-scroll-thumb"></span></div>
       </div>
     </div>
   </div>
 
-  <script src="data.js?v=20261117e"></script>
-  <script src="main.js?v=20261117e"></script>
+  <script src="data.js?v=20261130a"></script>
+  <script src="main.js?v=20261130a"></script>
 </body>
 </html>

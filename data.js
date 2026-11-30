@@ -126,6 +126,29 @@ const UI = {
 
 const PROJECTS = [
   {
+    slug: "colvmna",
+    cover: "16 / 9",
+    title: "COLVMNA",
+    chip: "Product Design",
+    oneliner: T(
+      "Una collezione di cinque colonnine scultoree in travertino, nate dagli scarti di lavorazione di Bianco Sibillino.",
+      "A collection of five sculptural travertine columns, made from Bianco Sibillino’s quarry offcuts."
+    ),
+    tags: ["Product Design", "Brand Identity"],
+    // year: "2026",   ← aggiungi l'anno togliendo le due barre all'inizio della riga
+    // I paragrafi della descrizione sono separati da una riga vuota (\n\n)
+    info: T(
+      "Ogni colonna COLVMNA nasce da uno scarto di lavorazione: un rifilo, una testata di blocco, uno scampolo rimasto nel piazzale. Recuperarlo è uno dei valori di Bianco Sibillino, perché il travertino ha impiegato millenni a formarsi.\n\n" +
+      "Per questo ogni pezzo è unico: forma, pori e venature dello scarto guidano il progetto e restano a vista, come memoria del materiale. Ogni opera è accompagnata da un certificato che ne racconta il percorso, dalla cava alla forma finale, ed è pensata per collezionisti, architetti e gallerie che cercano oggetti con una storia. COLVMNA è una collezione di cinque colonnine scultoree in travertino, alte tra i 18 e i 24 centimetri, ognuna diversa per profilo. Le loro forme reinterpretano le geometrie del logo di Bianco Sibillino in sfere e onde: un segno che chi conosce il marchio riconosce, senza mai diventare una citazione.\n\n" +
+      "La colonna, simbolo dell’architettura classica, cambia scala e diventa una piccola architettura domestica, da esporre da sola o in dialogo con le altre.",
+      "Every COLVMNA column begins as a production offcut: a trimming, the end of a block, a remnant left in the stone yard. Reclaiming it is one of Bianco Sibillino’s values, because travertine took millennia to form.\n\n" +
+      "That is why every piece is unique: the shape, pores and veins of the offcut guide the design and remain visible, as a memory of the material. Each work comes with a certificate that tells its journey, from the quarry to its final form, and is intended for collectors, architects and galleries looking for objects with a story. COLVMNA is a collection of five sculptural travertine columns, between 18 and 24 centimetres tall, each with a different profile. Their forms reinterpret the geometries of the Bianco Sibillino logo as spheres and waves: a sign that those who know the brand will recognise, without ever becoming a quotation.\n\n" +
+      "The column, a symbol of classical architecture, changes scale and becomes a small piece of domestic architecture, to be displayed on its own or in dialogue with the others."
+    ),
+    // contributions: T(["…", "…"], ["…", "…"]),   ← facoltativo: cosa hai fatto tu
+    images: img("colvmna-01.mp4", "colvmna-02.jpg", "colvmna-03.jpg", "colvmna-04.jpg", "colvmna-05.jpg", "colvmna-06.jpg", "colvmna-07.jpg", "colvmna-08.jpg", "colvmna-09.jpg"),
+  },
+  {
     slug: "revera",
     cover: "16 / 9",            // proporzioni della copertina (larghezza / altezza)
     title: "Revera",
