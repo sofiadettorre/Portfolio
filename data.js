@@ -146,7 +146,14 @@ const PROJECTS = [
       "The column, a symbol of classical architecture, changes scale and becomes a small piece of domestic architecture, to be displayed on its own or in dialogue with the others."
     ),
     // contributions: T(["…", "…"], ["…", "…"]),   ← facoltativo: cosa hai fatto tu
-    images: img("colvmna-01.mp4", "colvmna-02.jpg", "colvmna-03.jpg", "colvmna-04.jpg", "colvmna-05.jpg", "colvmna-06.jpg", "colvmna-07.jpg", "colvmna-08.jpg", "colvmna-09.jpg"),
+    // Le immagini messe dentro img(...) a parte, tra parentesi quadre, compaiono affiancate sulla stessa riga
+    images: [
+      ...img("colvmna-01.mp4", "colvmna-02.jpg"),
+      img("colvmna-03.jpg", "colvmna-04.jpg"),
+      ...img("colvmna-05.jpg"),
+      img("colvmna-06.jpg", "colvmna-07.jpg"),
+      ...img("colvmna-08.jpg", "colvmna-09.jpg"),
+    ],
   },
   {
     slug: "revera",

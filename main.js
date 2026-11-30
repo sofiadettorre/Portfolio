@@ -93,7 +93,7 @@ function splitIntoColumns(items, cols) {
 }
 
 function cardHtml(p, i) {
-  const poster = p.images.find(s => !/\.mp4$/i.test(s));
+  const poster = p.images.flat().find(s => !/\.mp4$/i.test(s));
   return `
     <a class="card" href="#${p.slug}">
       <div class="card__frame" style="aspect-ratio:${p.cover || "4 / 3"}">
@@ -251,7 +251,10 @@ function openCase(i) {
   current = i;
   fillCase(i);
   $("cs-hero").innerHTML = media(p.images[0]);
-  $("cs-gallery").innerHTML = p.images.slice(1).map(src => media(src, 'loading="lazy"')).join("");
+  // un elemento che è una lista di immagini diventa una riga di immagini affiancate
+  $("cs-gallery").innerHTML = p.images.slice(1).map(item => Array.isArray(item)
+    ? `<div class="cs-row">${item.map(src => media(src, 'loading="lazy"')).join("")}</div>`
+    : media(item, 'loading="lazy"')).join("");
   content.scrollTop = 0;
 
   if (!overlay.classList.contains("is-open")) {

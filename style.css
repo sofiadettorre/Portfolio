@@ -18,7 +18,7 @@
   --font-primary: "Quicksand", sans-serif;
   --font-body: "Quicksand", sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
-  --w-light: 300;
+  --w-light: 400;               /* peso del testo generale (Quicksand Regular) */
 
   --t-eyebrow: 11px;
   --t-small: 12px;
@@ -118,7 +118,7 @@ img, video { display: block; max-width: 100%; }
   color: var(--ink-4);
   transition: color 160ms;
 }
-.lang button[aria-pressed="true"] { color: var(--ink-1); font-weight: 500; }
+.lang button[aria-pressed="true"] { color: var(--ink-1); font-weight: 700; }
 .lang button:hover { color: var(--accent); }
 .lang__sep { color: color-mix(in oklab, var(--ink-1) 30%, transparent); }
 
@@ -347,7 +347,7 @@ body.is-scrolling .projects { pointer-events: none; }
 .cs-close:hover { color: var(--accent); }
 /* Pulsanti: anche con la tastiera niente riquadro, solo il testo blu */
 .cs-close:focus-visible, .cs-step button:focus-visible, .lang button:focus-visible { outline: none; color: var(--accent); }
-.cs-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+.cs-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: square; fill: none; }
 .cs-title { font-family: var(--font-mono); font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.25; margin-bottom: 12px; }
 .cs-oneliner { font-size: var(--t-body); line-height: 1.6; color: var(--ink-3); }
 /* Informazioni senza riquadro né linee: la gerarchia la fanno spazio e dimensioni */
@@ -357,13 +357,13 @@ body.is-scrolling .projects { pointer-events: none; }
   font-family: var(--font-primary); font-size: var(--t-eyebrow); font-weight: var(--w-light);
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4);
 }
-.cs-facts dd { font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink-1); }
+.cs-facts dd { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink-1); }
 .cs-step { margin-top: auto; display: flex; justify-content: space-between; gap: 6px; }
 .cs-step button {
   padding: 6px 0;
-  font-family: var(--font-primary); font-size: var(--t-small); font-weight: var(--w-light);
+  font-family: var(--font-primary); font-size: var(--t-small); font-weight: 700;
   letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--ink-1);
   transition: color 160ms;
 }
 .cs-step button:hover { color: var(--accent); }
@@ -402,6 +402,7 @@ body.is-scrolling .projects { pointer-events: none; }
 .cs-list li { counter-increment: c; display: flex; gap: 10px; padding: 8px 0; font-size: var(--t-home); color: var(--ink-2); border-top: 1px solid var(--line); }
 .cs-list li::before { content: counter(c, decimal-leading-zero); font-family: var(--font-primary); font-size: var(--t-eyebrow); color: var(--ink-4); padding-top: 2px; }
 .cs-gallery { display: flex; flex-direction: column; gap: 8px; }
+.cs-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: start; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 720px) {
