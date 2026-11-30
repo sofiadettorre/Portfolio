@@ -48,7 +48,6 @@ if (location.protocol.startsWith("http")) {
     .catch(() => {});
 }
 
-const arrow = `<svg class="contact-row__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>`;
 function renderContacts() {
   const contacts = [
     { label: "Email", value: SITE.email, href: "mailto:" + SITE.email },
@@ -61,7 +60,6 @@ function renderContacts() {
       <span class="contact-row__star" aria-hidden="true">★</span>
       <span class="eyebrow">${c.label}</span>
       <span class="contact-row__value">${c.value}</span>
-      ${arrow}
     </a>`).join("");
 }
 
@@ -144,7 +142,12 @@ window.addEventListener("resize", () => {
 });
 
 // ---------- Rendering di tutti i testi nella lingua corrente ----------
-const rows = (list) => list.map(r => `<li class="list__row"><span>${t(r.role)}</span><span class="list__year">${t(r.year)}</span></li>`).join("");
+// La prima parte di ogni voce (prima della virgola o del trattino) va in grassetto: "Politecnico di Milano", "Italiano"…
+const boldLead = (text) => {
+  const m = String(text).match(/^(.+?)(, | — )([\s\S]*)$/);
+  return m ? `<strong>${m[1]}</strong>${m[2]}${m[3]}` : text;
+};
+const rows = (list) => list.map(r => `<li class="list__row"><span>${boldLead(t(r.role))}</span><span class="list__year">${t(r.year)}</span></li>`).join("");
 
 function render() {
   document.documentElement.lang = lang;
@@ -162,7 +165,7 @@ function render() {
   $("work").innerHTML = rows(SITE.work);
   $("education").innerHTML = rows(SITE.education);
   $("skills").innerHTML = SITE.skills.map(s => `<li>${s}</li>`).join("");
-  $("languages").innerHTML = t(SITE.languages).map(l => `<li class="list__row"><span>${l}</span></li>`).join("");
+  $("languages").innerHTML = t(SITE.languages).map(l => `<li class="list__row"><span>${boldLead(l)}</span></li>`).join("");
   $("copy").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
 
   renderContacts();
