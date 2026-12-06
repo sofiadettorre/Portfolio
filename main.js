@@ -191,23 +191,82 @@ const overlay = $("cs-overlay");
 const content = $("cs-content");
 let current = -1, lastFocus = null;
 
+// Le tre voci della pagina di progetto
+const STORY = ["problem", "process", "result"];
+const hasStory = (p) => STORY.every(k => p[k]);
+
+// Un'immagine/video, oppure una riga di immagini affiancate
+const mediaItem = (item, lazy = true) => Array.isArray(item)
+  ? `<div class="cs-row">${item.map(src => media(src, lazy ? 'loading="lazy"' : "")).join("")}</div>`
+  : media(item, lazy ? 'loading="lazy"' : "");
+
+// Testo con paragrafi separati da una riga vuota
+function setParagraphs(el, text) {
+  el.replaceChildren(...String(text || "").split(/\n\s*\n/).map(txt => {
+    const para = document.createElement("p");
+    para.textContent = txt.trim();
+    return para;
+  }));
+}
+
+// Costruisce il contenuto: copertina, Il problema, immagine, Il processo, immagine, Il risultato, altre immagini.
+// Un progetto senza le tre voci (es. Help Furaha) ha un unico testo sotto la copertina.
+function buildCaseBody(p) {
+  const items = p.images;
+  const block = (id) => `<section class="cs-block" id="cs-sec-${id}"><h3 class="eyebrow cs-block__title"></h3><div class="cs-block__text"></div></section>`;
+  let html = mediaItem(items[0], false), rest;
+  if (hasStory(p)) {
+    // le immagini tra i tre testi si caricano subito: così le tre voci portano al punto giusto
+    STORY.forEach((k, n) => {
+      html += block(k);
+      if (n < 2 && items[n + 1]) html += mediaItem(items[n + 1], false);
+    });
+    rest = items.slice(3);
+  } else {
+    html += block("info");
+    rest = items.slice(1);
+  }
+  html += `<div class="cs-gallery">${rest.map(item => mediaItem(item)).join("")}</div>`;
+  content.innerHTML = html;
+}
+
+// Testi del pannello nella lingua corrente (richiamata anche quando si cambia lingua)
 function fillCase(i) {
   const p = PROJECTS[i];
   $("cs-title").textContent = p.title;
   $("cs-oneliner").textContent = t(p.oneliner);
-  const facts = [[UI.year, p.year], [UI.field, p.tags.join(" · ")], [UI.course, t(p.course)]].filter(([, v]) => v);
+
+  const story = hasStory(p);
+  $("cs-nav").hidden = !story;
+  $("cs-nav").innerHTML = story
+    ? STORY.map(k => `<button type="button" class="cs-nav__item" data-target="${k}"><span>${t(UI[k])}</span><span class="star" aria-hidden="true">★</span></button>`).join("")
+    : "";
+
+  const facts = [[UI.year, p.year], [UI.field, p.tags.join(", ")], [UI.course, t(p.course)], [UI.team, t(p.team)]].filter(([, v]) => v);
   $("cs-facts").innerHTML = facts.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join("");
-  // la descrizione può avere più paragrafi, separati da una riga vuota
-  const info = document.createElement("div");
-  info.innerHTML = t(p.info).split(/\n\s*\n/).map(() => "<p></p>").join("");
-  t(p.info).split(/\n\s*\n/).forEach((txt, k) => { info.children[k].textContent = txt.trim(); });
-  $("cs-overview").replaceChildren(...info.children);
-  // i contributi sono facoltativi: se mancano, la sezione non compare
-  const contrib = t(p.contributions) || [];
-  $("cs-contrib").innerHTML = contrib.map(c => `<li>${c}</li>`).join("");
-  $("cs-contrib-section").hidden = !contrib.length;
+
+  (story ? STORY : ["info"]).forEach(k => {
+    const sec = $("cs-sec-" + k);
+    if (!sec) return;
+    sec.querySelector(".cs-block__title").textContent = story ? t(UI[k]) : "";
+    sec.querySelector(".cs-block__title").hidden = !story;
+    setParagraphs(sec.querySelector(".cs-block__text"), t(story ? p[k] : p.info));
+  });
   document.title = `${p.title} — ${SITE.name}`;
+  requestAnimationFrame(updateScrollbar);
 }
+
+// Cliccando una delle tre voci, il contenuto scorre fino al testo corrispondente
+$("cs-nav").addEventListener("click", (e) => {
+  const item = e.target.closest("[data-target]");
+  const sec = item && $("cs-sec-" + item.dataset.target);
+  if (!sec) return;
+  content.scrollTo({ top: sec.offsetTop - 16, behavior: "smooth" });
+  // se nel frattempo un'immagine finisce di caricare e sposta il testo, corregge la posizione
+  setTimeout(() => {
+    if (Math.abs(content.scrollTop - (sec.offsetTop - 16)) > 4) content.scrollTo({ top: sec.offsetTop - 16, behavior: "smooth" });
+  }, 700);
+});
 
 // ---------- Barra di scorrimento del pannello: linea sottile + quadratino blu ----------
 const scrollTrack = $("cs-scroll");
@@ -252,12 +311,8 @@ function openCase(i) {
   const p = PROJECTS[i];
   if (!p) return;
   current = i;
+  buildCaseBody(p);
   fillCase(i);
-  $("cs-hero").innerHTML = media(p.images[0]);
-  // un elemento che è una lista di immagini diventa una riga di immagini affiancate
-  $("cs-gallery").innerHTML = p.images.slice(1).map(item => Array.isArray(item)
-    ? `<div class="cs-row">${item.map(src => media(src, 'loading="lazy"')).join("")}</div>`
-    : media(item, 'loading="lazy"')).join("");
   content.scrollTop = 0;
 
   if (!overlay.classList.contains("is-open")) {
@@ -278,7 +333,7 @@ function closeCase() {
   document.title = `${SITE.name} — Portfolio`;
   current = -1;
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  setTimeout(() => { if (current < 0) { $("cs-hero").innerHTML = ""; $("cs-gallery").innerHTML = ""; } }, 400);
+  setTimeout(() => { if (current < 0) content.innerHTML = ""; }, 400);
   if (lastFocus) lastFocus.focus();
 }
 

@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="immagini-web/favicon.svg">
   <link rel="icon" type="image/png" href="immagini-web/favicon.png">
   <link rel="apple-touch-icon" href="immagini-web/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=20261201a">
+  <link rel="stylesheet" href="style.css?v=20261206a">
 </head>
 <body>
   <header class="topbar" id="top">
@@ -108,6 +108,8 @@
           <h2 class="cs-title" id="cs-title">–</h2>
           <p class="cs-oneliner" id="cs-oneliner"></p>
         </div>
+        <!-- Le tre voci: cliccandole il contenuto scorre fino al testo corrispondente -->
+        <nav class="cs-nav" id="cs-nav"></nav>
         <dl class="cs-facts" id="cs-facts"></dl>
         <div class="cs-step">
           <button type="button" id="cs-prev" data-i18n-aria="prevAria"><span class="star" aria-hidden="true">★</span><span data-i18n="prev"></span></button>
@@ -115,27 +117,15 @@
         </div>
       </aside>
       <div class="cs-main">
-        <div class="cs-content" id="cs-content">
-          <div class="cs-hero" id="cs-hero"></div>
-          <div class="cs-text">
-            <div class="cs-section">
-              <p class="eyebrow" data-i18n="overview"></p>
-              <div class="cs-overview" id="cs-overview"></div>
-            </div>
-            <div class="cs-section" id="cs-contrib-section">
-              <p class="eyebrow" data-i18n="contributions"></p>
-              <ol class="cs-list" id="cs-contrib"></ol>
-            </div>
-          </div>
-          <div class="cs-gallery" id="cs-gallery"></div>
-        </div>
+        <!-- Contenuto creato da main.js: copertina, Il problema, immagine, Il processo, immagine, Il risultato, altre immagini -->
+        <div class="cs-content" id="cs-content"></div>
         <!-- Barra di scorrimento: una linea sottile con un quadratino blu -->
         <div class="cs-scroll" id="cs-scroll" aria-hidden="true"><span class="cs-scroll__thumb" id="cs-scroll-thumb"></span></div>
       </div>
     </div>
   </div>
 
-  <script src="data.js?v=20261201a"></script>
-  <script src="main.js?v=20261201a"></script>
+  <script src="data.js?v=20261206a"></script>
+  <script src="main.js?v=20261206a"></script>
 </body>
 </html>

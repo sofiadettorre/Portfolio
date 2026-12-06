@@ -222,6 +222,15 @@ img, video { display: block; max-width: 100%; }
   color: var(--ink-2);
   white-space: nowrap;
 }
+/* Etichetta del progetto nella griglia: pillola blu con testo bianco */
+.chip-tag {
+  font-size: var(--t-small);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pixel);
+  color: #fff;
+}
 .taglist li { transition: transform 320ms var(--ease-expo), border-color 220ms; }
 .taglist li:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--ink-1) 65%, transparent); }
 
@@ -275,12 +284,15 @@ img, video { display: block; max-width: 100%; }
 /* Le etichette occupano sempre il loro spazio e compaiono solo in dissolvenza: l'altezza della scheda non cambia */
 .card__meta { opacity: 0; transition: opacity 240ms var(--ease-out); }
 .card__meta-inner { display: flex; flex-wrap: wrap; gap: 5px; }
+/* Tag del progetto: pillole grigie arrotondate */
+.card__meta-inner { gap: 6px; }
 .card__meta-inner span {
-  font-family: var(--font-primary); font-size: var(--t-eyebrow); font-weight: var(--w-light);
-  letter-spacing: 0.04em; text-transform: uppercase;
-  color: color-mix(in oklab, var(--ink-1) 60%, transparent);
-  background: color-mix(in oklab, var(--ink-1) 7%, transparent);
-  padding: 2px 7px 3px; margin-top: 4px;
+  font-family: var(--font-primary); font-size: var(--t-small); font-weight: var(--w-light);
+  letter-spacing: 0.02em; text-transform: uppercase; line-height: 1;
+  color: color-mix(in oklab, var(--ink-1) 72%, transparent);
+  background: color-mix(in oklab, var(--ink-1) 8%, transparent);
+  border-radius: 999px;
+  padding: 5px 10px; margin-top: 4px;
 }
 /* Effetti al passaggio del mouse: solo con un vero mouse, e mai mentre si scorre la pagina */
 .card:focus-visible { background-color: var(--hover-wash); }
@@ -349,15 +361,33 @@ body.is-scrolling .projects { pointer-events: none; }
 .cs-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.6; stroke-linecap: square; fill: none; }
 .cs-title { font-family: var(--font-mono); font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.25; margin-bottom: 12px; }
 .cs-oneliner { font-size: var(--t-body); line-height: 1.6; color: var(--ink-3); }
-/* Informazioni senza riquadro né linee: la gerarchia la fanno spazio e dimensioni */
-.cs-facts { display: flex; flex-direction: column; gap: 22px; }
-.cs-facts div { display: flex; flex-direction: column; gap: 5px; }
-.cs-facts dt {
-  font-family: var(--font-primary); font-size: var(--t-eyebrow); font-weight: var(--w-light);
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4);
+/* Le tre voci: maiuscolo monospaziato, stellina blu che gira, testo blu al passaggio del mouse */
+.cs-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.cs-nav[hidden] { display: none; }
+.cs-nav__item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 3px 0; text-align: left;
+  font-family: var(--font-mono); font-size: 14px; font-weight: 400;
+  letter-spacing: 0.02em; text-transform: uppercase;
+  color: var(--ink-1);
+  transition: color 160ms;
 }
-.cs-facts dd { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink-1); }
-.cs-step { margin-top: auto; display: flex; justify-content: space-between; gap: 6px; }
+.cs-nav__item .star {
+  font-size: 14px; line-height: 1; color: var(--pixel);
+  transition: transform 420ms var(--ease-expo);
+}
+.cs-nav__item:hover, .cs-nav__item:focus-visible { color: var(--accent); outline: none; }
+.cs-nav__item:hover .star, .cs-nav__item:focus-visible .star { transform: rotate(72deg) scale(1.25); }
+
+/* Informazioni (anno, ambito, corso, team): piccole, in fondo alla colonna */
+.cs-facts { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.cs-facts div { display: flex; flex-direction: column; gap: 1px; }
+.cs-facts dt {
+  font-family: var(--font-primary); font-size: 10px; font-weight: var(--w-light);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4);
+}
+.cs-facts dd { font-size: 12px; font-weight: 400; line-height: 1.35; color: var(--ink-1); }
+.cs-step { display: flex; justify-content: space-between; gap: 6px; }
 .cs-step button {
   padding: 6px 0;
   font-family: var(--font-primary); font-size: var(--t-small); font-weight: 700;
@@ -378,6 +408,7 @@ body.is-scrolling .projects { pointer-events: none; }
 /* Contenuto del pannello: la barra di scorrimento del browser è nascosta e sostituita da .cs-scroll */
 .cs-main { position: relative; min-width: 0; min-height: 0; }
 .cs-content {
+  position: relative;            /* serve per scorrere fino alle tre sezioni */
   height: 100%;
   overflow-y: auto; overscroll-behavior: contain;
   padding: 16px 40px 16px 16px;
@@ -398,17 +429,14 @@ body.is-scrolling .projects { pointer-events: none; }
 }
 .cs-scroll:hover .cs-scroll__thumb, .cs-scroll.is-dragging .cs-scroll__thumb { scale: 1.25; }
 
-.cs-hero img, .cs-hero video, .cs-gallery img, .cs-gallery video { width: 100%; height: auto; border-radius: 10px; background: var(--surface-deep); }
-.cs-text { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; padding: 0 8px; }
-.cs-section { display: flex; flex-direction: column; gap: 10px; }
-.cs-section[hidden] { display: none; }
-.cs-text:has(#cs-contrib-section[hidden]) { grid-template-columns: 1fr; }
-.cs-overview { display: flex; flex-direction: column; gap: 12px; }
-.cs-section p:not(.eyebrow) { font-size: var(--t-body); line-height: 1.7; color: var(--ink-2); max-width: 68ch; }
-.cs-list { counter-reset: c; display: flex; flex-direction: column; }
-.cs-list li { counter-increment: c; display: flex; gap: 10px; padding: 8px 0; font-size: var(--t-home); color: var(--ink-2); border-top: 1px solid var(--line); }
-.cs-list li::before { content: counter(c, decimal-leading-zero); font-family: var(--font-primary); font-size: var(--t-eyebrow); color: var(--ink-4); padding-top: 2px; }
+.cs-content img, .cs-content video { width: 100%; height: auto; border-radius: 10px; background: var(--surface-deep); }
+/* Blocchi di testo tra le immagini: IL PROBLEMA, IL PROCESSO, IL RISULTATO */
+.cs-block { display: flex; flex-direction: column; gap: 12px; padding: 8px 8px 16px; scroll-margin-top: 16px; }
+.cs-block__title[hidden] { display: none; }
+.cs-block__text { display: flex; flex-direction: column; gap: 12px; }
+.cs-block__text p { font-size: var(--t-body); line-height: 1.7; color: var(--ink-2); max-width: 68ch; }
 .cs-gallery { display: flex; flex-direction: column; gap: 8px; }
+.cs-gallery:empty { display: none; }
 .cs-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: start; }
 
 /* ---------- Mobile ---------- */
@@ -423,9 +451,8 @@ body.is-scrolling .projects { pointer-events: none; }
   .cs-overlay { padding: 0; }
   .cs-panel { height: 100dvh; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); border-radius: 0; }
   .cs-side { border-right: 0; border-bottom: 1px solid var(--line); gap: 16px; max-height: 42dvh; padding: 16px; }
-  .cs-facts { flex-direction: row; flex-wrap: wrap; gap: 14px 24px; }
-  .cs-step { margin-top: 0; }
-  .cs-text { grid-template-columns: 1fr; padding: 0; }
+  .cs-facts { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; margin-top: 0; }
+  .cs-nav { margin-top: 0; }
   .cs-content { padding: 8px 32px 8px 8px; }
   .cs-scroll { top: 12px; bottom: 12px; right: 8px; }
 }
