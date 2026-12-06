@@ -183,6 +183,7 @@ function setLang(next) {
   url.searchParams.set("lang", lang);
   history.replaceState(null, "", url);
   render();
+  requestAnimationFrame(updatePageScrollbar);
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
@@ -268,44 +269,53 @@ $("cs-nav").addEventListener("click", (e) => {
   }, 700);
 });
 
-// ---------- Barra di scorrimento del pannello: linea sottile + quadratino blu ----------
-const scrollTrack = $("cs-scroll");
-const scrollThumb = $("cs-scroll-thumb");
-function updateScrollbar() {
-  const max = content.scrollHeight - content.clientHeight;
-  scrollTrack.hidden = max <= 1;
-  if (max <= 1) return;
-  const room = scrollTrack.clientHeight - scrollThumb.offsetHeight;
-  scrollThumb.style.transform = `translateY(${(content.scrollTop / max) * room}px)`;
-}
-content.addEventListener("scroll", updateScrollbar, { passive: true });
-window.addEventListener("resize", updateScrollbar);
-// le immagini caricate allungano il contenuto: ricalcola
-content.addEventListener("load", updateScrollbar, true);
-
-// Trascinare il quadratino o cliccare sulla linea fa scorrere il contenuto
-function scrollToPointer(e) {
-  const r = scrollTrack.getBoundingClientRect();
-  const half = scrollThumb.offsetHeight / 2;
-  const ratio = Math.min(1, Math.max(0, (e.clientY - r.top - half) / (r.height - 2 * half)));
-  content.scrollTop = ratio * (content.scrollHeight - content.clientHeight);
-}
-scrollTrack.addEventListener("pointerdown", (e) => {
-  e.preventDefault();
-  scrollTrack.setPointerCapture(e.pointerId);
-  scrollTrack.classList.add("is-dragging");
-  scrollToPointer(e);
-  const move = (ev) => scrollToPointer(ev);
-  const up = () => {
-    scrollTrack.classList.remove("is-dragging");
-    scrollTrack.removeEventListener("pointermove", move);
-    scrollTrack.removeEventListener("pointerup", up);
-    scrollTrack.removeEventListener("pointercancel", up);
+// ---------- Barre di scorrimento: linea sottile grigia + quadratino blu ----------
+// Usata sia per la pagina principale sia per il pannello del progetto.
+// track/thumb: la linea e il quadratino; box: l'elemento che scorre; source: dove ascoltare lo scorrimento.
+function makeScrollbar(track, thumb, box, source) {
+  const update = () => {
+    const max = box.scrollHeight - box.clientHeight;
+    track.hidden = max <= 1;
+    if (max <= 1) return;
+    const room = track.clientHeight - thumb.offsetHeight;
+    thumb.style.transform = `translateY(${(box.scrollTop / max) * room}px)`;
   };
-  scrollTrack.addEventListener("pointermove", move);
-  scrollTrack.addEventListener("pointerup", up);
-  scrollTrack.addEventListener("pointercancel", up);
-});
+  source.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  // le immagini caricate allungano il contenuto: ricalcola
+  (source === window ? document : source).addEventListener("load", update, true);
+
+  // Trascinare il quadratino o cliccare sulla linea fa scorrere il contenuto
+  const toPointer = (e) => {
+    const r = track.getBoundingClientRect();
+    const half = thumb.offsetHeight / 2;
+    const ratio = Math.min(1, Math.max(0, (e.clientY - r.top - half) / (r.height - 2 * half)));
+    box.scrollTop = ratio * (box.scrollHeight - box.clientHeight);
+  };
+  track.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    track.setPointerCapture(e.pointerId);
+    track.classList.add("is-dragging");
+    document.documentElement.classList.add("is-dragging-scroll");
+    toPointer(e);
+    const move = (ev) => toPointer(ev);
+    const up = () => {
+      track.classList.remove("is-dragging");
+      document.documentElement.classList.remove("is-dragging-scroll");
+      track.removeEventListener("pointermove", move);
+      track.removeEventListener("pointerup", up);
+      track.removeEventListener("pointercancel", up);
+    };
+    track.addEventListener("pointermove", move);
+    track.addEventListener("pointerup", up);
+    track.addEventListener("pointercancel", up);
+  });
+  update();
+  return update;
+}
+
+const updateScrollbar = makeScrollbar($("cs-scroll"), $("cs-scroll-thumb"), content, content);
+const updatePageScrollbar = makeScrollbar($("page-scroll"), $("page-scroll-thumb"), document.scrollingElement || document.documentElement, window);
 
 function openCase(i) {
   const p = PROJECTS[i];
@@ -364,3 +374,4 @@ window.addEventListener("hashchange", fromHash);
 
 render();
 fromHash();
+requestAnimationFrame(updatePageScrollbar);

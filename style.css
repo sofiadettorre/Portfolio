@@ -48,9 +48,15 @@ html {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   scroll-behavior: smooth;
+  scrollbar-width: none;          /* barra del browser nascosta: la sostituisce .page-scroll */
 }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+html.is-dragging-scroll { scroll-behavior: auto; user-select: none; }
 body { min-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); overflow-x: clip; }
 body.is-locked { overflow: hidden; }
+/* Barra di scorrimento della pagina: stessa della pagina di progetto, fissa a destra */
+.cs-scroll.page-scroll { position: fixed; z-index: 400; top: 20px; bottom: 20px; right: 10px; }
+body.is-locked .page-scroll { display: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ul, ol { list-style: none; }
@@ -222,14 +228,15 @@ img, video { display: block; max-width: 100%; }
   color: var(--ink-2);
   white-space: nowrap;
 }
-/* Etichetta del progetto nella griglia: pillola blu con testo bianco */
+/* Etichetta del progetto nella griglia: pillola grigia, diventa blu col testo bianco al passaggio del mouse */
 .chip-tag {
   font-size: var(--t-small);
   padding: 4px 10px;
   border: 0;
   border-radius: 999px;
-  background: var(--pixel);
-  color: #fff;
+  background: color-mix(in oklab, var(--ink-1) 8%, transparent);
+  color: color-mix(in oklab, var(--ink-1) 72%, transparent);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
 }
 .taglist li { transition: transform 320ms var(--ease-expo), border-color 220ms; }
 .taglist li:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--ink-1) 65%, transparent); }
@@ -298,9 +305,11 @@ img, video { display: block; max-width: 100%; }
 .card:focus-visible { background-color: var(--hover-wash); }
 .card:focus-visible .card__title { color: var(--accent); }
 .card:focus-visible .card__meta { opacity: 1; }
+.card:focus-visible .chip-tag { background: var(--pixel); color: #fff; }
 @media (hover: hover) and (pointer: fine) {
   .card:hover { background-color: var(--hover-wash); }
   .card:hover .card__title { color: var(--accent); }
+  .card:hover .chip-tag { background: var(--pixel); color: #fff; }
   .card:hover .card__meta { opacity: 1; }
   .card:hover .card__thumb { transform: scale(1.02); }   /* leggero ingrandimento della copertina */
 }
