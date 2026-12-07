@@ -151,6 +151,27 @@ img, video { display: block; max-width: 100%; }
   color: var(--ink-1);
 }
 .hero__greet { margin-bottom: 0.9em; }
+
+/* Gradiente tenue sopra la scritta: macchie pastello sfumate che seguono il mouse */
+.hero__glow {
+  position: absolute; inset: -140px 0 -100px; z-index: 2;   /* più grande della hero, così le sfumature non vengono tagliate */
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;      /* colora il bianco, il testo resta leggibile */
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.hero__glow.is-on { opacity: 1; }
+.hero__glow span {
+  position: absolute; left: 0; top: 0;
+  width: var(--s); height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0%, var(--c) 35%, transparent 70%);
+  filter: blur(22px);
+  opacity: 1;
+  will-change: transform;
+}
 .hero__cta { margin-top: 0.75em; }
 
 /* "More about me" + nome: cliccando si apre/chiude la sezione su di me */

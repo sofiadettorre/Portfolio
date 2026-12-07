@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="immagini-web/favicon.svg">
   <link rel="icon" type="image/png" href="immagini-web/favicon.png">
   <link rel="apple-touch-icon" href="immagini-web/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=20261207a">
+  <link rel="stylesheet" href="style.css?v=20261207b">
 </head>
 <body>
   <header class="topbar" id="top">
@@ -32,10 +32,14 @@
   </header>
 
   <section class="hero" aria-labelledby="hero-name">
+    <!-- Gradiente tenue che segue il mouse sopra la scritta introduttiva -->
+    <div class="hero__glow" id="hero-glow" aria-hidden="true"></div>
     <div class="hero__body">
-      <p class="hero__greet" id="hero-greet"></p>
-      <p class="hero__text" id="hero-text"></p>
-      <p class="hero__cta" id="hero-cta"></p>
+      <div class="hero__intro" id="hero-intro">
+        <p class="hero__greet" id="hero-greet"></p>
+        <p class="hero__text" id="hero-text"></p>
+        <p class="hero__cta" id="hero-cta"></p>
+      </div>
       <!-- "More about me" + nome: cliccando si apre la sezione con bio, esperienze e info -->
       <h1 class="hero__name" id="hero-name">
         <button type="button" class="hero__more" id="hero-more" aria-expanded="false" aria-controls="about">
@@ -126,7 +130,7 @@
   <!-- Barra di scorrimento della pagina: una linea sottile con un quadratino blu -->
   <div class="cs-scroll page-scroll" id="page-scroll" aria-hidden="true"><span class="cs-scroll__thumb" id="page-scroll-thumb"></span></div>
 
-  <script src="data.js?v=20261207a"></script>
-  <script src="main.js?v=20261207a"></script>
+  <script src="data.js?v=20261207b"></script>
+  <script src="main.js?v=20261207b"></script>
 </body>
 </html>

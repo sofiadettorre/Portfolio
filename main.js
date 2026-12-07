@@ -39,6 +39,52 @@ photo.addEventListener("error", () => photoWrap.classList.add("is-missing"));
 photoWrap.classList.add("is-missing");
 photo.src = PHOTO;
 
+// ---------- Gradiente sopra la scritta introduttiva ----------
+// Macchie di colore tenue che inseguono il mouse una dietro l'altra, come una scia.
+(function heroGlow() {
+  const glow = $("hero-glow"), intro = $("hero-intro");
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!finePointer || reduce) { glow.remove(); return; }
+
+  // colori presi dalle immagini di riferimento, molto chiari
+  const colors = ["#d4c2fa", "#f9c6e3", "#bdeedb", "#bfe0f8", "#f6eeb0", "#c9e8cf", "#c6d1fa", "#f2cdf2"];
+  const blobs = colors.map((c, i) => {
+    const el = document.createElement("span");
+    el.style.setProperty("--c", c);
+    el.style.setProperty("--s", (150 + (i % 3) * 40) + "px");
+    glow.appendChild(el);
+    return { el, x: 0, y: 0, phase: i * 0.8 };
+  });
+
+  let tx = 0, ty = 0, running = false, active = false;
+  function place(e) {
+    const r = glow.getBoundingClientRect();
+    tx = e.clientX - r.left; ty = e.clientY - r.top;
+  }
+  function frame(time) {
+    let px = tx, py = ty;
+    blobs.forEach((b, i) => {
+      b.x += (px - b.x) * (i === 0 ? 0.22 : 0.3);
+      b.y += (py - b.y) * (i === 0 ? 0.22 : 0.3);
+      const wob = Math.sin(time / 900 + b.phase);
+      const ox = Math.cos(time / 1300 + b.phase) * 18, oy = wob * 14;
+      b.el.style.transform = `translate(${b.x + ox}px, ${b.y + oy}px) scale(${1 + wob * 0.08})`;
+      px = b.x; py = b.y;
+    });
+    if (active || getComputedStyle(glow).opacity > 0.01) requestAnimationFrame(frame);
+    else running = false;
+  }
+  intro.addEventListener("pointerenter", (e) => {
+    place(e);
+    if (!glow.classList.contains("is-on") && !running) blobs.forEach(b => { b.x = tx; b.y = ty; });
+    active = true; glow.classList.add("is-on");
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  });
+  intro.addEventListener("pointermove", place);
+  intro.addEventListener("pointerleave", () => { active = false; glow.classList.remove("is-on"); });
+})();
+
 // ---------- "More about me": apre e chiude la sezione su di me ----------
 const about = $("about");
 const moreBtn = $("hero-more");
