@@ -31,6 +31,28 @@ document.querySelectorAll("[data-pixel]").forEach(el => {
   el.innerHTML = pixelSvg(PIXEL_ART[el.dataset.pixel]);
 });
 
+// ---------- Stelline sparse nel footer ----------
+// Colori della sfumatura della hero, un po' più intensi perché si vedano sul bianco.
+// Le posizioni sono "casuali" ma sempre uguali a ogni visita.
+(function footerStars() {
+  const box = $("footer-stars");
+  const colors = ["#c3adf7", "#f5b3d9", "#a6e6cc", "#a9d3f5", "#efe08a", "#b5dfbd", "#b3c1f7", "#ebbbeb"];
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const COUNT = 46;
+  let html = "";
+  for (let i = 0; i < COUNT; i++) {
+    // distribuite in colonne per non ammassarsi, con un po' di scarto
+    const x = 2 + ((i + rand() * 0.9) / COUNT) * 96;
+    const y = 6 + rand() * 82;
+    const size = 12 + Math.round(rand() * 26);
+    const rot = Math.round(rand() * 72 - 36);
+    const delay = (rand() * -4).toFixed(2);
+    html += `<span style="left:${x.toFixed(2)}%;top:${y.toFixed(1)}%;font-size:${size}px;color:${colors[i % colors.length]};--r:${rot}deg;animation-delay:${delay}s">★</span>`;
+  }
+  box.innerHTML = html;
+})();
+
 // ---------- Foto sul nome ----------
 const photoWrap = document.querySelector(".hero__photo");
 const photo = $("hero-photo");
