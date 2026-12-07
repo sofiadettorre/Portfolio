@@ -20,40 +20,38 @@
   <link rel="icon" type="image/svg+xml" href="immagini-web/favicon.svg">
   <link rel="icon" type="image/png" href="immagini-web/favicon.png">
   <link rel="apple-touch-icon" href="immagini-web/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=20261206b">
+  <link rel="stylesheet" href="style.css?v=20261207a">
 </head>
 <body>
   <header class="topbar" id="top">
-    <a class="topbar__name" href="#top">Sofia d’Ettorre</a>
+    <!-- Pulsante lingua: una pillola grigia, la lingua attiva è blu -->
     <div class="lang" role="group" id="lang" data-i18n-aria="langSwitch">
       <button type="button" data-lang="it" lang="it">IT</button>
-      <span class="lang__sep" aria-hidden="true">|</span>
       <button type="button" data-lang="en" lang="en">EN</button>
     </div>
   </header>
 
   <section class="hero" aria-labelledby="hero-name">
-    <div class="pix pix--flower" data-pixel="flower" aria-hidden="true"></div>
-    <div class="pix pix--sparkle" data-pixel="sparkle" aria-hidden="true"></div>
-    <div class="pix pix--sprig" data-pixel="sprig" aria-hidden="true"></div>
-    <div class="pix pix--apple" data-pixel="apple" aria-hidden="true"></div>
-
     <div class="hero__body">
       <p class="hero__greet" id="hero-greet"></p>
       <p class="hero__text" id="hero-text"></p>
       <p class="hero__cta" id="hero-cta"></p>
-      <h1 class="hero__name" id="hero-name" tabindex="0">
-        <span aria-hidden="true">✿</span> Sofia d’Ettorre <span aria-hidden="true">✿</span>
-        <span class="hero__photo" aria-hidden="true">
-          <img id="hero-photo" alt="" decoding="async">
-        </span>
+      <!-- "More about me" + nome: cliccando si apre la sezione con bio, esperienze e info -->
+      <h1 class="hero__name" id="hero-name">
+        <button type="button" class="hero__more" id="hero-more" aria-expanded="false" aria-controls="about">
+          <span class="hero__more-label" data-i18n="moreAbout"></span>
+          <span class="hero__name-text"><span aria-hidden="true">✿</span> Sofia d’Ettorre <span aria-hidden="true">✿</span></span>
+          <span class="hero__photo" aria-hidden="true">
+            <img id="hero-photo" alt="" decoding="async">
+          </span>
+        </button>
       </h1>
     </div>
   </section>
 
   <main class="main">
-    <aside class="rail">
-      <div class="rail__grid">
+    <aside class="rail" id="about">
+      <div class="rail__inner"><div class="rail__grid">
         <div class="rail__col">
           <section class="rail__section">
             <span class="eyebrow" data-i18n="bio"></span>
@@ -83,7 +81,7 @@
             <ul class="list" id="languages"></ul>
           </section>
         </div>
-      </div>
+      </div></div>
     </aside>
 
     <section class="projects" id="lavori" data-i18n-aria="projects"></section>
@@ -128,7 +126,7 @@
   <!-- Barra di scorrimento della pagina: una linea sottile con un quadratino blu -->
   <div class="cs-scroll page-scroll" id="page-scroll" aria-hidden="true"><span class="cs-scroll__thumb" id="page-scroll-thumb"></span></div>
 
-  <script src="data.js?v=20261206b"></script>
-  <script src="main.js?v=20261206b"></script>
+  <script src="data.js?v=20261207a"></script>
+  <script src="main.js?v=20261207a"></script>
 </body>
 </html>

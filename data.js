@@ -103,6 +103,7 @@ const UI = {
   work: T("Esperienze", "Experience"),
   education: T("Formazione", "Education"),
   info: T("Info", "Info"),
+  moreAbout: T("More about me", "More about me"),
   skills: T("Competenze", "Skills"),
   languages: T("Lingue", "Languages"),
   problem: T("Il problema", "The problem"),

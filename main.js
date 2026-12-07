@@ -39,6 +39,19 @@ photo.addEventListener("error", () => photoWrap.classList.add("is-missing"));
 photoWrap.classList.add("is-missing");
 photo.src = PHOTO;
 
+// ---------- "More about me": apre e chiude la sezione su di me ----------
+const about = $("about");
+const moreBtn = $("hero-more");
+function setAbout(open) {
+  about.classList.toggle("is-open", open);
+  moreBtn.setAttribute("aria-expanded", String(open));
+  // la barra di scorrimento si aggiorna mentre la sezione si apre o si chiude
+  setTimeout(() => updatePageScrollbar(), 560);
+}
+moreBtn.addEventListener("click", () => setAbout(!about.classList.contains("is-open")));
+// i vecchi link a #info aprono direttamente la sezione
+if (location.hash === "#info") setAbout(true);
+
 // ---------- Contatti ----------
 // Sul sito online: se il PDF del CV non è stato caricato, la riga del CV non compare
 let cvMissing = false;

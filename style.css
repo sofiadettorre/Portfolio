@@ -111,56 +111,60 @@ img, video { display: block; max-width: 100%; }
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.topbar__name { justify-self: start; transition: color 160ms; }
-.topbar__name:hover { color: var(--accent); }
-/* Pulsante lingua: senza bordo, il testo diventa blu al passaggio del mouse */
-.lang { justify-self: end; display: flex; align-items: center; line-height: 1; }
-.lang button {
-  padding: 5px 6px 4px;
-  font-family: var(--font-primary);
-  font-size: inherit;
-  font-weight: var(--w-light);
-  letter-spacing: 0.08em;
-  color: var(--ink-4);
-  transition: color 160ms;
+/* Pulsante lingua: pillola grigia, la lingua attiva è una pillola blu con testo bianco */
+.lang {
+  grid-column: 2; justify-self: end;
+  display: flex; align-items: center; line-height: 1;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink-1) 14%, transparent);
 }
-.lang button[aria-pressed="true"] { color: var(--ink-1); font-weight: 700; }
-.lang button:hover { color: var(--accent); }
-.lang__sep { color: color-mix(in oklab, var(--ink-1) 30%, transparent); }
+.lang button {
+  padding: 4px 8px 3px;
+  border-radius: 999px;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-1);
+  transition: color 160ms, background-color 160ms;
+}
+.lang button[aria-pressed="true"] { background: var(--pixel); color: #fff; }
+.lang button[aria-pressed="false"]:hover { color: var(--accent); }
 
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(560px, 82vh, 820px);
-  padding: 48px var(--pad-x-wide) 64px;
-  --px: clamp(5px, 0.53vw, 11px);   /* lato di un "pixel" delle illustrazioni */
+  padding: clamp(40px, 5vw, 72px) var(--pad-x) 0;
 }
 .hero__body {
   position: relative; z-index: 1;
-  max-width: 25em;
+  max-width: 34em;
   text-align: center;
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: clamp(15px, 1.2vw, 22px);
-  line-height: 1.68;
-  letter-spacing: 0.02em;
+  font-size: clamp(18px, 2.2vw, 30px);
+  line-height: 1.12;
+  letter-spacing: 0;
   color: var(--ink-1);
 }
-.hero__cta { margin-top: 0.9em; font-weight: 700; }
-.hero__name {
+.hero__greet { margin-bottom: 0.9em; }
+.hero__cta { margin-top: 0.75em; }
+
+/* "More about me" + nome: cliccando si apre/chiude la sezione su di me */
+.hero__name { margin-top: 2.2em; font-size: clamp(14px, 1.35vw, 18px); font-weight: 700; line-height: 1.4; }
+.hero__more {
   position: relative;
-  display: inline-block;
-  margin-top: 3.4em;
-  font-size: 1em;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: default;
-  outline: none;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0.35em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  transition: color 160ms;
 }
-.hero__name:hover, .hero__name:focus-visible { color: var(--pixel); }
+.hero__more-label { font-size: 0.92em; letter-spacing: 0.02em; text-transform: uppercase; }
+.hero__more:hover, .hero__more:focus-visible, .hero__more[aria-expanded="true"] { color: var(--pixel); }
+.hero__more:focus-visible { outline: none; }
 
 /* Foto che compare sopra il nome */
 .hero__photo {
@@ -179,24 +183,22 @@ img, video { display: block; max-width: 100%; }
 }
 .hero__photo img { width: 100%; height: auto; }
 .hero__photo.is-missing { display: none; }
-.hero__name:hover .hero__photo,
-.hero__name:focus .hero__photo { opacity: 1; transform: translate(-50%, 0) rotate(-4deg) scale(1); }
+.hero__more:hover .hero__photo,
+.hero__more:focus-visible .hero__photo { opacity: 1; transform: translate(-50%, 0) rotate(-4deg) scale(1); }
 
-/* Illustrazioni pixel */
-.pix { position: absolute; z-index: 0; line-height: 0; }
-.pix svg { width: calc(var(--cols) * var(--px)); height: auto; fill: var(--pixel); }
-.pix--flower  { left: 18%;  top: 22%; }
-.pix--sparkle { left: 65.5%; top: 16%; }
-.pix--sprig   { left: 30%;  top: 72%; }
-.pix--apple   { left: 64%;  top: 60%; }
-.pix svg { animation: bob 2.4s steps(2, jump-none) infinite; }
-.pix--sparkle svg { animation-delay: -0.6s; }
-.pix--sprig svg   { animation-delay: -1.2s; }
-.pix--apple svg   { animation-delay: -1.8s; }
-@keyframes bob { 50% { transform: translateY(calc(var(--px) * -1)); } }
-
-/* ---------- Rail ---------- */
-.rail { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 28px; }
+/* ---------- Rail: chiusa all'inizio, si apre con "More about me" ---------- */
+.rail {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms var(--ease-expo), opacity 320ms var(--ease-out);
+  opacity: 0;
+}
+.rail.is-open { grid-template-rows: 1fr; opacity: 1; }
+.rail__inner { min-height: 0; overflow: hidden; }
+.hero + .main { padding-top: clamp(20px, 2.5vw, 36px); }
+.rail.is-open .rail__inner { padding-bottom: clamp(24px, 4vw, 56px); }
+.rail:not(.is-open) { margin-bottom: calc(-1 * clamp(16px, 2vw, 28px)); visibility: hidden; transition: grid-template-rows 520ms var(--ease-expo), opacity 320ms var(--ease-out), visibility 0s 520ms; }
 
 /* ---------- Rail (bio, esperienze, info) ---------- */
 /* Le due colonne sono più strette e centrate, con più spazio tra loro */
@@ -452,11 +454,7 @@ body.is-scrolling .projects { pointer-events: none; }
 @media (max-width: 720px) {
   :root { --pad-x: 16px; --pad-y: 24px; }
   .topbar { padding-top: 20px; }
-  .hero { --px: 4px; min-height: 0; padding: 150px 16px 150px; }
-  .pix--flower  { left: 2%;  top: 16px; }
-  .pix--sparkle { left: auto; right: 6%; top: 40px; }
-  .pix--sprig   { left: 8%;  top: auto; bottom: 28px; }
-  .pix--apple   { left: auto; right: 5%; top: auto; bottom: 20px; }
+  .hero { padding: 48px 16px 40px; }
   .cs-overlay { padding: 0; }
   .cs-panel { height: 100dvh; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); border-radius: 0; }
   .cs-side { border-right: 0; border-bottom: 1px solid var(--line); gap: 16px; max-height: 42dvh; padding: 16px; }
